@@ -1,68 +1,77 @@
 <div align="center">
-
-<h1>phonelook</h1>
-
-<p>phonelook makes a Blender render look like a photo straight off a phone. Use it as a Blender add-on or from the command line.</p>
-
-<a href="https://github.com/Microck/phonelook/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/ci/Microck/phonelook.svg?workflow=ci.yml&amp;branch=main&amp;variant=secondary&amp;size=xs&amp;logo=false&amp;mode=dark"><img src="https://shieldcn.dev/github/ci/Microck/phonelook.svg?workflow=ci.yml&amp;branch=main&amp;variant=secondary&amp;size=xs&amp;logo=false&amp;mode=light" alt="CI"></picture></a> <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/license/Microck/phonelook.svg?variant=secondary&amp;size=xs&amp;logo=false&amp;mode=dark"><img src="https://shieldcn.dev/github/license/Microck/phonelook.svg?variant=secondary&amp;size=xs&amp;logo=false&amp;mode=light" alt="license"></picture></a>
-
+  <h1>iphone look</h1>
+  <p>makes a blender render look like a photo straight off an iphone, as a blender add-on or from the command line.</p>
+  <p>
+    <a href="https://github.com/Microck/iphone-look/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/ci/Microck/iphone-look.svg?workflow=ci.yml&amp;branch=main&amp;variant=secondary&amp;size=xs&amp;logo=false&amp;mode=dark"><img src="https://shieldcn.dev/github/ci/Microck/iphone-look.svg?workflow=ci.yml&amp;branch=main&amp;variant=secondary&amp;size=xs&amp;logo=false&amp;mode=light" alt="ci"></picture></a>
+    <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/license/Microck/iphone-look.svg?variant=secondary&amp;size=xs&amp;logo=false&amp;mode=dark"><img src="https://shieldcn.dev/github/license/Microck/iphone-look.svg?variant=secondary&amp;size=xs&amp;logo=false&amp;mode=light" alt="license"></picture></a>
+  </p>
+  <p>
+    <a href="docs/method.md">how it works</a> ·
+    <a href="https://github.com/Microck/iphone-look/releases/latest">releases</a> ·
+    <a href="CREDITS.md">credits</a>
+  </p>
 </div>
 
-![Three renders, each shown plain on the left and developed with phonelook on the right](docs/images/examples.jpg)
+![three renders, each shown plain on the left and with the iphone look on the right](docs/images/examples.jpg)
 
-Each pair is one render at the same exposure. The left side is the plain sRGB view and the right side is phonelook.
+each pair is one render at the same exposure. plain srgb on the left, iphone look on the right.
 
-Phones merge several frames, lift shadows, hold back skies and sharpen hard. phonelook imitates those steps, with settings fitted to real iPhone 15 Pro Max photos. It is an approximation and contains none of Apple's code. [How it works](docs/method.md) has the test scores and the cases it gets wrong.
+iphones merge several frames, brighten shadows, hold back skies and sharpen hard. this copies the result of those steps, with settings fitted to real iphone 15 pro max photos.
 
-## Blender add-on
+**this is not apple's method.** apple's processing is closed, and none of its code is in here. i compared raw photos with the finished pictures the phone made from them and fitted my own steps to match. it gets close, not identical. [the test scores and known misses](docs/method.md#how-close-it-gets) are in the docs. not affiliated with apple.
 
-[**Windows**](https://github.com/Microck/phonelook/releases/download/v0.1.0/phonelook-0.1.0-windows_x64.zip) · [**Mac (Apple silicon)**](https://github.com/Microck/phonelook/releases/download/v0.1.0/phonelook-0.1.0-macos_arm64.zip) · [**Linux**](https://github.com/Microck/phonelook/releases/download/v0.1.0/phonelook-0.1.0-linux_x64.zip)
+## blender add-on
 
-You need Blender 4.5 or later. The Mac version needs macOS 15 or later.
+download the zip for your system. you need blender 4.5 or later.
 
-1. Drag the zip into Blender, or use **Edit > Preferences > Add-ons > Install from Disk**.
-2. Render an image.
-3. In the render window, press **N** and open the **Phone Look** tab.
-4. Click **Develop**, then save the result with **Image > Save As**.
+| system | download |
+| --- | --- |
+| windows (x64) | [iphone_look-0.1.1-windows_x64.zip](https://github.com/Microck/iphone-look/releases/download/v0.1.1/iphone_look-0.1.1-windows_x64.zip) |
+| macos 15+ (apple silicon) | [iphone_look-0.1.1-macos_arm64.zip](https://github.com/Microck/iphone-look/releases/download/v0.1.1/iphone_look-0.1.1-macos_arm64.zip) |
+| linux (x64) | [iphone_look-0.1.1-linux_x64.zip](https://github.com/Microck/iphone-look/releases/download/v0.1.1/iphone_look-0.1.1-linux_x64.zip) |
 
-Blender freezes while it works. A 12 MP render takes about 4 seconds on an Apple M5 and took about a minute on an older, busy server.
+1. **install it.** drag the zip into blender, or use edit > preferences > add-ons > install from disk.
+2. **render an image**, then press `N` in the render window and open the **iPhone Look** tab.
+3. **click Develop** and save the result with image > save as.
 
-![The Phone Look tab beside a finished photo in Blender's image editor](docs/images/addon.png)
+you can change a setting and click Develop again, it always starts from the original render. blender freezes while it works. a 12 MP render takes about 4 seconds on an m5 mac, and took about a minute on an older, busy server.
 
-## Command line
+![the iPhone Look tab next to a finished photo in blender](docs/images/addon.png)
 
-Save your render as an OpenEXR file, then run it with [uv](https://docs.astral.sh/uv/).
+## command line
+
+save your render as an openexr file and run it with [uv](https://docs.astral.sh/uv/):
 
 ```sh
-uvx --from git+https://github.com/Microck/phonelook phonelook render.exr photo.jpg
+uvx --from git+https://github.com/Microck/iphone-look iphone-look render.exr photo.jpg
 ```
 
-| Option | What it does |
-|---|---|
-| `--exposure 0.5` | Brightens by half a stop. Use a negative number to darken. |
-| `--no-auto-exposure` | Keeps the render's own brightness. |
-| `--noise 0.4` | Doubles the sensor noise. The default is 0.2. |
-| `--no-deblur` | Skips the correction for soft render edges. |
-| `--seed 1` | Changes the noise pattern. |
+| option | what it does |
+| --- | --- |
+| `--exposure 0.5` | brightens by half a stop. use a negative number to darken |
+| `--no-auto-exposure` | keeps the render's own brightness |
+| `--noise 0.4` | doubles the sensor noise (default is `0.2`) |
+| `--no-deblur` | skips the correction for soft render edges |
+| `--seed 1` | changes the noise pattern |
 
-The EXR must use Blender's default Linear Rec.709 color space.
+the exr has to use blender's default color space, linear rec.709.
 
-## Get a convincing result
+## getting a convincing result
 
-- Render at 3024 × 4032 or close to it. The sharpening was fitted at that size.
-- Skip Blender's own color grading and glare. phonelook starts from the raw light in the render.
-- Set the camera to a phone's field of view, such as a 24 mm or 28 mm full-frame lens.
+- **render at 3024 × 4032 or close.** the sharpening was fitted at that size.
+- **skip blender's color grading and glare.** this starts from the raw light in the render.
+- **use a phone's field of view**, like a 24 mm or 28 mm full-frame lens.
 
-If you publish a comparison with this, say that the phone side is simulated.
+if you publish a comparison made with this, say the iphone side is simulated.
 
-## Python
+## python
 
 ```python
-import phonelook
+import iphone_look
 
-photo = phonelook.develop(render, exposure=0.5)  # linear RGB in, sRGB from 0 to 1 out
+photo = iphone_look.develop(render, exposure=0.5)  # linear rgb in, srgb from 0 to 1 out
 ```
 
-## License
+## license
 
-[GPL-3.0](LICENSE). The calibration comes from CC BY-SA 4.0 photos by Christophe Meneboeuf. See the [credits](CREDITS.md).
+[gpl-3.0](LICENSE). the settings were fitted to cc by-sa 4.0 photos by christophe meneboeuf, see the [credits](CREDITS.md).

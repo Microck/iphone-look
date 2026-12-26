@@ -4,7 +4,7 @@ import numpy as np
 
 from . import camera, look
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 
 def develop(scene, exposure=0.0, auto_exposure=True, noise=0.2, deblur=True, seed=8149):

@@ -1,6 +1,6 @@
 """Blender add-on: develop the open render into a phone-style photo.
 
-scripts/build_addon.py copies the phonelook package in as `engine`.
+scripts/build_addon.py copies the iphone_look package in as `engine`.
 """
 
 import tempfile
@@ -9,11 +9,11 @@ from pathlib import Path
 import bpy
 import numpy as np
 
-RESULT = "Phone Look"
-SOURCE = "phonelook_source"
+RESULT = "iPhone Look"
+SOURCE = "iphone_look_source"
 
 
-class PhoneLookSettings(bpy.types.PropertyGroup):
+class IPhoneLookSettings(bpy.types.PropertyGroup):
     auto_exposure: bpy.props.BoolProperty(
         name="Auto Exposure",
         description="Set the brightness the way a phone would. Turn off to use the render's own",
@@ -113,8 +113,8 @@ def show(photo, source):
     return image
 
 
-class IMAGE_OT_phonelook(bpy.types.Operator):
-    bl_idname = "image.phonelook"
+class IMAGE_OT_iphone_look(bpy.types.Operator):
+    bl_idname = "image.iphone_look"
     bl_label = "Develop"
     bl_description = "Develop the open render into a phone-style photo"
 
@@ -134,7 +134,7 @@ class IMAGE_OT_phonelook(bpy.types.Operator):
         if image.type == "RENDER_RESULT" and not image.has_data:
             self.report({"ERROR"}, "Render an image first")
             return {"CANCELLED"}
-        options = context.scene.phonelook
+        options = context.scene.iphone_look
         context.window.cursor_set("WAIT")
         try:
             photo = engine.develop(
@@ -151,31 +151,31 @@ class IMAGE_OT_phonelook(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class IMAGE_PT_phonelook(bpy.types.Panel):
-    bl_label = "Phone Look"
+class IMAGE_PT_iphone_look(bpy.types.Panel):
+    bl_label = "iPhone Look"
     bl_space_type = "IMAGE_EDITOR"
     bl_region_type = "UI"
-    bl_category = "Phone Look"
+    bl_category = "iPhone Look"
 
     def draw(self, context):
         layout = self.layout
         layout.use_property_split = True
-        options = context.scene.phonelook
+        options = context.scene.iphone_look
         for name in ("auto_exposure", "exposure", "noise", "deblur"):
             layout.prop(options, name)
-        layout.operator(IMAGE_OT_phonelook.bl_idname, icon="CAMERA_DATA")
+        layout.operator(IMAGE_OT_iphone_look.bl_idname, icon="CAMERA_DATA")
 
 
-CLASSES = (PhoneLookSettings, IMAGE_OT_phonelook, IMAGE_PT_phonelook)
+CLASSES = (IPhoneLookSettings, IMAGE_OT_iphone_look, IMAGE_PT_iphone_look)
 
 
 def register():
     for cls in CLASSES:
         bpy.utils.register_class(cls)
-    bpy.types.Scene.phonelook = bpy.props.PointerProperty(type=PhoneLookSettings)
+    bpy.types.Scene.iphone_look = bpy.props.PointerProperty(type=IPhoneLookSettings)
 
 
 def unregister():
-    del bpy.types.Scene.phonelook
+    del bpy.types.Scene.iphone_look
     for cls in reversed(CLASSES):
         bpy.utils.unregister_class(cls)

@@ -2,7 +2,7 @@
 
 ## Calibration photos
 
-The numbers in `phonelook/calibration.json` were fitted to photos by [Christophe Meneboeuf (XtoF)](https://www.xtof.info/iPhone-15-pro-for-serious-photography.html), published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This repository contains none of the photos. They were decoded, resized and compared with their embedded previews to produce the numbers.
+The numbers in `iphone_look/calibration.json` were fitted to photos by [Christophe Meneboeuf (XtoF)](https://www.xtof.info/iPhone-15-pro-for-serious-photography.html), published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This repository contains none of the photos. They were decoded, resized and compared with their embedded previews to produce the numbers.
 
 ## Example renders
 

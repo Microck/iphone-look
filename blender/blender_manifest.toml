@@ -1,11 +1,11 @@
 schema_version = "1.0.0"
-id = "phonelook"
-version = "0.1.0"
-name = "Phone Look"
+id = "iphone_look"
+version = "0.1.1"
+name = "iPhone Look"
 tagline = "Make a render look like a photo straight off a phone"
 maintainer = "Microck"
 type = "add-on"
-website = "https://github.com/Microck/phonelook"
+website = "https://github.com/Microck/iphone-look"
 tags = ["Render", "Compositing"]
 blender_version_min = "4.5.0"
 license = ["SPDX:GPL-3.0-only"]

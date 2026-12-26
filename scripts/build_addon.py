@@ -24,7 +24,7 @@ def main():
     engine = STAGE / "engine"
     engine.mkdir()
     for name in ("__init__.py", "camera.py", "look.py", "calibration.json"):
-        shutil.copy(ROOT / "phonelook" / name, engine)
+        shutil.copy(ROOT / "iphone_look" / name, engine)
     shutil.copy(ROOT / "LICENSE", STAGE)
 
     wheels = STAGE / "wheels"

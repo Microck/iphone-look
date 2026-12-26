@@ -6,8 +6,8 @@ import numpy as np
 import OpenEXR
 import pytest
 
-import phonelook
-from phonelook import camera, look
+import iphone_look
+from iphone_look import camera, look
 
 
 def ramp(low, high, width=1008, height=96):
@@ -31,8 +31,8 @@ def test_burst_recovers_highlights_a_single_frame_clips():
 
 def test_auto_exposure_cancels_the_brightness_of_the_render():
     scene = ramp(-4, 2)
-    dim = phonelook.develop(scene / 16, noise=0)
-    normal = phonelook.develop(scene, noise=0)
+    dim = iphone_look.develop(scene / 16, noise=0)
+    normal = iphone_look.develop(scene, noise=0)
     assert np.abs(dim - normal).max() < 0.02
 
 
@@ -41,7 +41,7 @@ def test_odd_sizes_and_broken_samples():
     scene[10, 10] = np.nan
     scene[20, 20] = np.inf
     scene[30, 30] = -1
-    photo = phonelook.develop(scene)
+    photo = iphone_look.develop(scene)
     assert photo.shape == scene.shape
     assert np.isfinite(photo).all() and photo.min() >= 0 and photo.max() <= 1
 
@@ -55,6 +55,6 @@ def test_command_line(tmp_path, channel):
     OpenEXR.File(header, {channel: scene}).write(str(tmp_path / "render.exr"))
     photo = tmp_path / "new folder" / "photo.jpg"
     subprocess.run(
-        [sys.executable, "-m", "phonelook.cli", tmp_path / "render.exr", photo], check=True
+        [sys.executable, "-m", "iphone_look.cli", tmp_path / "render.exr", photo], check=True
     )
     assert cv.imread(str(photo)).shape == (200, 320, 3)

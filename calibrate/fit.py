@@ -1,4 +1,4 @@
-"""Fit phonelook/calibration.json to pairs of raw light and phone previews.
+"""Fit iphone_look/calibration.json to pairs of raw light and phone previews.
 
     python calibrate/fit.py pairs/train --test pairs/test --out calibration.json
 
@@ -22,7 +22,7 @@ import OpenEXR
 from scipy.optimize import minimize
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from phonelook import look
+from iphone_look import look
 
 HIDDEN = 12
 

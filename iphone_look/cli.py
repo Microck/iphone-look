@@ -22,7 +22,7 @@ def read_exr(path):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="phonelook", description=__doc__)
+    parser = argparse.ArgumentParser(prog="iphone-look", description=__doc__)
     parser.add_argument("render", type=Path, help="scene-linear Rec. 709 EXR")
     parser.add_argument("photo", type=Path, help="output .jpg or .png")
     parser.add_argument(

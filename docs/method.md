@@ -13,7 +13,7 @@ Step 4 matters most. No single tone curve fits, because phones brighten a shadow
 
 ## Where the numbers come from
 
-A ProRAW file holds linear light and also the phone's own finished JPEG of the same shot. `calibrate/fit.py` learns to get from one to the other. The 247 numbers in `phonelook/calibration.json` come from 14 iPhone 15 Pro Max photos taken by [Christophe Meneboeuf](https://www.xtof.info/iPhone-15-pro-for-serious-photography.html).
+A ProRAW file holds linear light and also the phone's own finished JPEG of the same shot. `calibrate/fit.py` learns to get from one to the other. The 247 numbers in `iphone_look/calibration.json` come from 14 iPhone 15 Pro Max photos taken by [Christophe Meneboeuf](https://www.xtof.info/iPhone-15-pro-for-serious-photography.html).
 
 Steps 1, 2, 3 and 5 are not learned from the photos' pixels. ProRAW is already merged and has its colours filled in, so it cannot show what the sensor saw.
 
@@ -49,7 +49,7 @@ You need ProRAW files from that phone and a Mac to decode them.
 swiftc -O calibrate/decode.swift -o decode
 ./decode pairs/train photos/*.dng
 ./decode pairs/test other-photos/*.dng
-uv run python calibrate/fit.py pairs/train --test pairs/test --out phonelook/calibration.json
+uv run python calibrate/fit.py pairs/train --test pairs/test --out iphone_look/calibration.json
 uv run pytest
 ```
 
