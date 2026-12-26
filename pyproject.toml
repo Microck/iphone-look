@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "phonelook"
+description = "Make linear renders look like photos straight off a phone"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+dynamic = ["version"]
+dependencies = ["numpy>=2", "opencv-python-headless>=5", "OpenEXR>=3.3"]
+
+[project.scripts]
+phonelook = "phonelook.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Microck/phonelook"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "scipy"]
+
+[tool.hatch.version]
+path = "phonelook/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["phonelook"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/phonelook", "/calibrate", "/tests", "/docs/method.md"]
+
+[tool.ruff]
+line-length = 100

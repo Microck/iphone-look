@@ -1,0 +1,15 @@
+schema_version = "1.0.0"
+id = "phonelook"
+version = "0.1.0"
+name = "Phone Look"
+tagline = "Make a render look like a photo straight off a phone"
+maintainer = "Microck"
+type = "add-on"
+website = "https://github.com/Microck/phonelook"
+tags = ["Render", "Compositing"]
+blender_version_min = "4.5.0"
+license = ["SPDX:GPL-3.0-only"]
+platforms = ["linux-x64", "macos-arm64", "windows-x64"]
+
+[permissions]
+files = "Pass the render through a temporary EXR file"
