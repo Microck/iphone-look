@@ -53,4 +53,6 @@ uv run python calibrate/fit.py pairs/train --test pairs/test --out phonelook/cal
 uv run pytest
 ```
 
+Fitting the original 14 photos again gives slightly different network weights, because the optimiser is sensitive to rounding. The score stays the same, 12.89 against 12.90.
+
 Use photos from many days and keep whole days out for testing. Pictures from one outing look alike, and splitting them across both folders makes the scores too good. The test suite checks that brighter light never comes out darker, which would show as bands in a sky.

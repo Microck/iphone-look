@@ -25,7 +25,7 @@ You need Blender 4.5 or later. The Mac version needs macOS 15 or later.
 3. In the render window, press **N** and open the **Phone Look** tab.
 4. Click **Develop**, then save the result with **Image > Save As**.
 
-Blender freezes while it works. A 12 MP render takes about a minute on a busy 8-core server, and smaller ones take seconds.
+Blender freezes while it works. A 12 MP render takes about 4 seconds on an Apple M5 and took about a minute on an older, busy server.
 
 ![The Phone Look tab beside a finished photo in Blender's image editor](docs/images/addon.png)
 
