@@ -84,22 +84,55 @@ def scene_light(image, scene):
             bpy.data.images.remove(saved)
 
 
+def is_result_name(name):
+    return name == RESULT or (name.startswith(f"{RESULT}.") and name[len(RESULT) + 1 :].isdigit())
+
+
+def is_owned_result(image, source=None):
+    """Return True if image is a local result datablock created by this add-on."""
+    return (
+        image is not None
+        and image != source
+        and image.library is None
+        and image.type == "IMAGE"
+        and not image.is_float
+        and image.channels == 4
+        and is_result_name(image.name)
+        and isinstance(image.get(SOURCE), str)
+        and bool(image[SOURCE])
+    )
+
+
+def find_result(source, current=None):
+    """Return an existing add-on-owned result image to reuse, or None."""
+    if is_owned_result(current, source):
+        return current
+    owned = [image for image in bpy.data.images if is_owned_result(image, source)]
+    for image in owned:
+        if image.name == RESULT:
+            return image
+    for image in owned:
+        if image[SOURCE] == source.name:
+            return image
+    return owned[0] if owned else None
+
+
 def find_source(image):
     """Return the linear image to develop, or None.
 
     With a finished photo open, that is the render it came from, so changing a
     setting and developing again always starts from the original light.
     """
-    if image and SOURCE in image:
+    if image and isinstance(image.get(SOURCE), str):
         image = bpy.data.images.get(image[SOURCE])
     if image and (image.type == "RENDER_RESULT" or image.is_float):
         return image
     return None
 
 
-def show(photo, source):
+def show(photo, source, current=None):
     height, width = photo.shape[:2]
-    image = bpy.data.images.get(RESULT)
+    image = find_result(source, current)
     if image and tuple(image.size) != (width, height):
         image.scale(width, height)
     if image is None:
@@ -130,7 +163,8 @@ class IMAGE_OT_iphone_look(bpy.types.Operator):
         if getattr(space, "working_space", "Linear Rec.709") != "Linear Rec.709":
             self.report({"ERROR"}, "Set the file's working color space to Linear Rec.709 first")
             return {"CANCELLED"}
-        image = find_source(context.space_data.image)
+        current = context.space_data.image
+        image = find_source(current)
         if image.type == "RENDER_RESULT" and not image.has_data:
             self.report({"ERROR"}, "Render an image first")
             return {"CANCELLED"}
@@ -146,7 +180,7 @@ class IMAGE_OT_iphone_look(bpy.types.Operator):
             )
         finally:
             context.window.cursor_set("DEFAULT")
-        context.space_data.image = show(photo, image)
+        context.space_data.image = show(photo, image, current=current)
         self.report({"INFO"}, "Done. Save it with Image > Save As")
         return {"FINISHED"}
 
